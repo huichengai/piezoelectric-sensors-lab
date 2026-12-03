@@ -1,0 +1,176 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#061827" />
+  <title>PIEZO / QUARTZ LAB // 非中心对称压电效应</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23061827'/%3E%3Cpath d='M7 16h18M16 7v18' stroke='%23f0a36b' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='5' stroke='%235ce1d6' stroke-width='1.4' fill='none'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark">
+          <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <circle cx="16" cy="16" r="12.5" stroke="currentColor" stroke-width="1.1"/>
+            <path d="M9 12.5 16 8l7 4.5v9L16 26l-7-4.5z" stroke="currentColor" stroke-width="1.2"/>
+            <circle cx="16" cy="16" r="2.2" fill="#f0a36b"/>
+            <path d="M16 3v4M16 25v4M3 16h4M25 16h4" stroke="currentColor" stroke-width="1.2"/>
+          </svg>
+        </span>
+        <span class="brand-copy"><b>PIEZO / QUARTZ LAB</b><small>NON-CENTROSYMMETRIC CRYSTAL / DIRECT PIEZOELECTRIC EFFECT</small></span>
+      </div>
+      <div class="model-title">
+        <span>MODEL PZ-01</span>
+        <b>α-QUARTZ SiO₂ — NON-CENTROSYMMETRIC</b>
+        <em><i></i><span id="systemStatus">UNPOLED</span></em>
+      </div>
+      <div class="top-stats">
+        <div><span>STRAIN</span><b id="topStrain">0.00</b><i>%</i></div>
+        <div><span>POLARIZATION</span><b id="topPolar">0.0</b><i>µC/cm²</i></div>
+        <div><span>VOLTAGE</span><b id="topVoltage">0.0</b><i>V</i></div>
+      </div>
+      <button class="icon-btn" id="fullscreenBtn" type="button" aria-label="全屏">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </button>
+    </header>
+
+    <aside class="panel left">
+      <div class="panel-head"><span><i class="dot"></i> CRYSTAL INDEX</span><span>07 ELEMENTS</span></div>
+      <div class="intro">
+        <span class="eyebrow">DIRECT PIEZOELECTRIC EFFECT</span>
+        <h1>PIEZO <em>SiO₂</em></h1>
+        <p>α-石英 SiO₂ 属于点群 32，没有反演中心。沿 X 或 Y 方向施加正应力时，Si⁴⁺ 与 O²⁻ 亚晶格发生相对位移，正负电荷中心不再重合，两个大表面出现等量异号束缚电荷。</p>
+        <div class="spec-strip">
+          <div><b>P3₁21</b><span>SPACE GROUP</span></div>
+          <div><b>d₁₁ 2.31</b><span>pC/N</span></div>
+          <div><b>NO</b><span>INVERSION</span></div>
+        </div>
+      </div>
+      <div class="mode-bar">
+        <button class="mode-btn is-active" data-mode="lattice" type="button">晶格</button>
+        <button class="mode-btn" data-mode="cell" type="button">晶胞放大</button>        <button class="mode-btn" data-mode="plate" type="button">石英晶片</button>
+      </div>
+      <div class="list-hint"><span id="partHint">点击元素查看说明</span><i>NON-CENTROSYMMETRIC</i></div>
+      <div class="part-list" id="partList" role="list"></div>
+      <div class="panel-foot"><span><i class="status-dot"></i> CRYSTAL READY</span><span>P3₁21 / 300 K</span></div>
+    </aside>
+
+    <main class="stage" id="stage">
+      <div class="stage-bg"></div>
+      <div class="stage-badge"><i></i> α-QUARTZ SiO₂ · NON-CENTROSYMMETRIC</div>
+      <div class="force-label force-label--left" id="forceLabelLeft">COMPRESSIVE<br><b>压力</b></div>
+      <div class="force-label force-label--right" id="forceLabelRight">COMPRESSIVE<br><b>压力</b></div>
+      <div class="strain-badge" id="strainBadge">STRAIN · 0.00%</div>      <div class="sym-callout" id="symCallout">反演像与实际晶格不重合<br><b>NO INVERSION CENTRE</b></div>      <div class="plate-caption" id="plateCaption">α-QUARTZ PLATE · SiO₂ / P3₁21</div>      <div class="plate-face plate-face--front" id="plateFrontLabel">FRONT FACE · +Q</div>      <div class="plate-face plate-face--back" id="plateBackLabel">BACK FACE · −Q</div>
+      <div class="label-layer" id="labelLayer"></div>
+      <div class="stage-tip">DRAG TO ORBIT · SCROLL TO ZOOM · CLICK AN ELEMENT TO INSPECT</div>
+    </main>
+
+    <aside class="panel right">
+      <div class="panel-head"><span><i class="dot dot--amber"></i> DIRECT PIEZO RESPONSE</span><span class="live-pill"><i></i> LIVE</span></div>
+      <div class="selection-head">
+        <div class="selection-meta"><span id="selCode">PZ-01</span><span id="selCategory">CRYSTAL</span></div>
+        <h2 id="selName">α-石英 SiO₂ 晶格</h2>
+        <span id="selEn">ALPHA-QUARTZ SiO₂ LATTICE</span>
+        <b id="selIndex">01</b>
+      </div>
+      <div class="live-card">
+        <div class="live-kicker"><span>OPEN-CIRCUIT VOLTAGE</span><span id="polarity">RELAXED</span></div>
+        <div class="live-voltage"><b id="liveVoltage">0.0</b><i>V</i></div>
+        <div class="strain-track"><span id="strainMarker"></span></div>
+        <div class="track-ends"><span>TENSION −</span><span>0</span><span>+ COMPRESSION</span></div>
+        <div class="live-row">
+          <div><span>STRAIN</span><b id="liveStrain">0.00</b><i>%</i></div>
+          <div><span>POLARIZATION</span><b id="livePolar">0.0</b><i>µC/cm²</i></div>
+          <div><span>CHARGE</span><b id="liveCharge">0.0</b><i>pC</i></div>
+        </div>
+        <div class="live-note"><i></i><span id="liveNote">施加应力后才会产生极化</span></div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-head"><span>FORCE / VOLTAGE</span><span id="chartHint">STATIC / 0.00%</span></div>
+        <canvas id="scopeCanvas"></canvas>
+        <div class="legend"><span><i class="l-green"></i>FORCE</span><span><i class="l-cyan"></i>VOLTAGE</span><span id="chartPhase">NO STRESS</span></div>
+      </div>
+      <div class="chart-card chart-card--cell">
+        <div class="chart-head"><span>UNIT CELL / DIPOLE</span><span>P3₁21 · NO INVERSION</span></div>
+        <canvas id="cellCanvas"></canvas>
+      </div>
+      <div class="process">
+        <div class="process-head"><span>SIGNAL CHAIN</span><span id="processState">STANDBY</span></div>
+        <div class="chain"><span>FORCE</span><i>→</i><span>STRAIN</span><i>→</i><span class="core">DIPOLE P</span><i>→</i><span>CHARGE Q</span><i>→</i><span>VOLTAGE</span></div>
+        <div class="process-grid">
+          <div><span>d₁₁</span><b>2.31</b><i>pC/N</i></div>
+          <div><span>εr</span><b>4.5</b><i>—</i></div>
+          <div><span>THICKNESS</span><b>0.50</b><i>mm</i></div>
+          <div><span>AREA</span><b>25</b><i>mm²</i></div>
+        </div>
+      </div>
+      <div class="matrix-card">
+        <div class="matrix-title">PIEZOELECTRIC MATRIX · POINT GROUP 32</div>
+        <pre>D1   [ d11  -d11   0   d14   0     0  ] [T1]
+D2 = [  0     0    0    0   -d14 -2d11 ] [T2]
+D3   [  0     0    0    0     0     0  ] [T3 ...]</pre>
+      </div>
+      <div class="description" id="description">α-石英 SiO₂ 属于点群 32，空间群 P3₁21/P3₂21，没有反演中心。沿 X 或 Y 方向施加正应力时，Si⁴⁺ 与 O²⁻ 亚晶格相对移动，产生与应力成正比的极化；沿 Z 光轴加压时 d 矩阵第三行为零，不产生表面电荷。</div>
+      <div class="material-row"><div><span>MATERIAL</span><b id="material">α-SiO₂ / quartz</b></div><div><span>DIPOLE</span><b id="dipoleText">0.00</b></div></div>
+      <div class="panel-actions">
+        <button class="action-btn" id="focusBtn" type="button">聚焦元素</button>
+        <button class="action-btn" id="resetBtn" type="button">复位视图</button>
+      </div>
+    </aside>
+
+    <section class="bottom">
+      <div class="control">
+        <div class="control-head"><span>COMPRESSION / TENSION</span><b id="forceValue">+55%</b></div>
+        <div class="range-row">
+          <input id="forceSlider" class="range" type="range" min="-100" max="100" step="1" value="55" aria-label="应力" />
+          <button class="toggle" id="autoToggle" type="button"><i></i> AUTO CYCLE</button>
+        </div>
+        <div class="range-ends"><span>−100 TENSION</span><span>0</span><span>+100 COMPRESSION</span></div>
+      </div>
+      <div class="control">
+        <div class="control-head"><span>SYMMETRY / CHARGE</span><b id="symValue">NO INVERSION</b></div>
+        <div class="sym-row">
+          <button class="chip" id="symBtn" type="button">显示反演测试</button>
+          <span class="chip-note">Si/O 亚晶格不重合</span>
+        </div>
+        <div class="axis-row"><span>FORCE AXIS</span><button class="axis-btn is-active" data-axis="X" type="button">X</button><button class="axis-btn" data-axis="Y" type="button">Y</button><button class="axis-btn" data-axis="Z" type="button">Z</button></div>
+      </div>
+      <div class="control">
+        <div class="control-head"><span>VIEW MODE</span><b id="viewValue">LATTICE</b></div>
+        <div class="view-row">
+          <button class="view-btn is-active" data-mode="lattice" type="button">晶格</button>          <button class="view-btn" data-mode="plate" type="button">晶片</button>
+          <button class="view-btn" data-mode="cell" type="button">晶胞</button>
+          <button class="view-btn" data-mode="reset" type="button">复位</button>
+          <button class="view-btn" id="backPlateBtn" type="button">背面</button>
+          <button class="view-btn" id="quartzAxesBtn" type="button">晶轴</button>
+        </div>
+      </div>
+      <div class="control">
+        <div class="control-head"><span>VIEWPORT / SYSTEM</span><b>ORBIT</b></div>
+        <div class="view-row">
+          <button class="icon-text" id="snapshotBtn" type="button">快照</button>
+          <button class="icon-text" id="legendBtn" type="button">图例</button>
+        </div>
+      </div>
+    </section>
+    <div class="toast" id="toast"></div>
+  </div>
+  <script type="importmap">
+    { "imports": { "three": "./vendor/three.module.js", "three/addons/": "./vendor/addons/" } }
+  </script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
