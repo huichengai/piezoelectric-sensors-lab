@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PIEZOELECTRIC LAB · 压电式传感器交互模型</title>
+  <meta name="description" content="压电式传感器交互模型合集：石英晶轴、压电晶格、SiO₂ 压缩拉伸、晶体结构与压电打火机。" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-grid"></div>
+  <header class="top">
+    <a class="brand" href="./">
+      <span class="brand-mark">PZ</span>
+      <span><b>PIEZOELECTRIC LAB</b><small>压电式传感器 · INTERACTIVE MODELS</small></span>
+    </a>
+    <div class="top-meta"><span>CATEGORY / 05</span><b>PIEZOELECTRIC</b><i>5 MODELS ONLINE</i></div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="eyebrow"><span>传感器与检测技术</span><i></i><span>压电效应 · 虚拟实验合集</span></div>
+      <h1>压电式<br /><em>传感器</em></h1>
+      <p>从石英晶轴、非中心对称晶格、SiO₂ 单胞压缩拉伸，到三维晶体网络，再到压电打火机的瞬间放电。五个模型，同一条“力 → 电荷”的路径。</p>
+      <div class="hero-side">
+        <div class="hero-stats">
+          <div><span>MODELS</span><b>05</b></div>
+          <div><span>SCALE</span><b>晶轴 → 应用</b></div>
+          <div><span>MODE</span><b>3D 交互</b></div>
+        </div>
+        <label class="jump">
+          <span>选择模型 / SELECT MODEL</span>
+          <select id="modelSelect" aria-label="选择压电式传感器模型">
+            <option value="quartz-axis/">01 · 石英晶轴与切型</option>
+            <option value="piezo-lattice/">02 · 压电晶格与电荷</option>
+            <option value="sio2-piezo/">03 · SiO₂ 压缩 / 拉伸</option>
+            <option value="sio2-structure/">04 · SiO₂ 晶体结构</option>
+            <option value="lighter/">05 · 压电打火机放电</option>
+          </select>
+        </label>
+      </div>
+    </section>
+
+    <section class="cards" aria-label="压电式传感器模型">
+      <article class="card">
+        <a class="card-media" href="quartz-axis/" aria-label="打开石英晶轴与切型模型">
+          <img src="assets/quartz-axis.png" alt="石英晶体晶轴与切型模型预览" />
+          <span class="badge">01 / CRYSTAL AXIS</span>
+          <span class="open">打开模型 ↗</span>
+        </a>
+        <div class="card-body">
+          <div class="card-kicker">QUARTZ · 晶轴 / 切型</div>
+          <h2>石英晶轴与切型</h2>
+          <p>X、Y、Z 三轴与不同切片的取向下，力与电荷如何对应。适合先建立压电方向性的空间直觉。</p>
+          <div class="tags"><span>晶轴</span><span>切型</span><span>方向性</span></div>
+          <a class="btn" href="quartz-axis/">进入交互界面 <span>→</span></a>
+        </div>
+      </article>
+
+      <article class="card">
+        <a class="card-media" href="piezo-lattice/" aria-label="打开压电晶格与电荷模型">
+          <img src="assets/piezo-lattice.png" alt="压电晶格与电荷模型预览" />
+          <span class="badge">02 / LATTICE</span>
+          <span class="open">打开模型 ↗</span>
+        </a>
+        <div class="card-body">
+          <div class="card-kicker">NON-CENTROSYMMETRIC · 微观机制</div>
+          <h2>压电晶格与电荷</h2>
+          <p>从非中心对称晶格出发，观察受力后正负电荷中心分离，以及为什么只有特定方向才会产生压电响应。</p>
+          <div class="tags"><span>晶格</span><span>电荷分离</span><span>非中心对称</span></div>
+          <a class="btn" href="piezo-lattice/">进入交互界面 <span>→</span></a>
+        </div>
+      </article>
+
+      <article class="card">
+        <a class="card-media" href="sio2-piezo/" aria-label="打开 SiO₂ 压缩拉伸模型">
+          <img src="assets/sio2-piezo.png" alt="SiO₂ 单胞压缩拉伸模型预览" />
+          <span class="badge">03 / SiO₂ CELL</span>
+          <span class="open">打开模型 ↗</span>
+        </a>
+        <div class="card-body">
+          <div class="card-kicker">COMPRESSION / TENSION · 单胞</div>
+          <h2>SiO₂ 压缩 / 拉伸</h2>
+          <p>单胞夹在上下压头之间，压缩或拉伸时 Si—O 键长与四面体几何改变，两端出现相反的电荷。</p>
+          <div class="tags"><span>压缩</span><span>拉伸</span><span>电荷分离</span></div>
+          <a class="btn" href="sio2-piezo/">进入交互界面 <span>→</span></a>
+        </div>
+      </article>
+
+      <article class="card">
+        <a class="card-media" href="sio2-structure/" aria-label="打开 SiO₂ 晶体结构模型">
+          <img src="assets/sio2-structure.png" alt="SiO₂ 晶体结构模型预览" />
+          <span class="badge">04 / SiO₂ STRUCTURE</span>
+          <span class="open">打开模型 ↗</span>
+        </a>
+        <div class="card-body">
+          <div class="card-kicker">SINGLE / DOUBLE / NETWORK · 晶体结构</div>
+          <h2>SiO₂ 晶体结构</h2>
+          <p>从单个 SiO₄ 四面体，到双四面体、螺旋链与三维网络，观察 Si—O 连接方式如何组成不同尺度的结构。</p>
+          <div class="tags"><span>四面体</span><span>三维网络</span><span>结构投影</span></div>
+          <a class="btn" href="sio2-structure/">进入交互界面 <span>→</span></a>
+        </div>
+      </article>
+
+      <article class="card wide">
+        <a class="card-media" href="lighter/" aria-label="打开压电打火机模型">
+          <img src="assets/lighter.png" alt="压电打火机拆解与放电模型预览" />
+          <span class="badge">05 / LIGHTER</span>
+          <span class="open">打开模型 ↗</span>
+        </a>
+        <div class="card-body">
+          <div class="card-kicker">APPLICATION · 压电点火</div>
+          <h2>压电打火机放电</h2>
+          <p>击锤撞击压电陶瓷堆，产生高压脉冲；绿色引线端子与喷嘴电极之间形成电弧，点燃燃气。</p>
+          <div class="tags"><span>压电陶瓷</span><span>高压电弧</span><span>拆解</span></div>
+          <a class="btn" href="lighter/">进入交互界面 <span>→</span></a>
+        </div>
+      </article>
+    </section>
+
+    <section class="note">
+      <span class="note-index">PIEZO / 05</span>
+      <p><b>五个模型，一条主线。</b> 晶轴决定方向，晶格解释电荷来源，单胞展示力与键长，晶体结构展示四面体如何连接，打火机把这条链路落到一个可听见、可看见的放电瞬间。</p>
+    </section>
+  </main>
+
+  <footer>
+    <span>PIEZOELECTRIC LAB · 教学交互模型</span>
+    <span>CRYSTAL / LATTICE / SiO₂ / STRUCTURE / LIGHTER</span>
+  </footer>
+
+  <script>
+    const select = document.getElementById('modelSelect');
+    select.addEventListener('change', () => {
+      if (select.value) location.href = select.value;
+    });
+  </script>
+</body>
+</html>
