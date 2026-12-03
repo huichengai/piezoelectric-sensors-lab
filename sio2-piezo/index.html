@@ -1,0 +1,97 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SiO₂ 压电效应 · 挤压导致电荷分离</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23eaf6f7'/%3E%3Ccircle cx='16' cy='18' r='6' fill='%234875b8'/%3E%3Ccircle cx='16' cy='5' r='3' fill='%23d33a3a'/%3E%3Ccircle cx='7' cy='24' r='3' fill='%23d33a3a'/%3E%3Ccircle cx='25' cy='24' r='3' fill='%23d33a3a'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <aside class="panel">
+      <div class="brand"><span class="mark">Si</span><div><b>SiO₂ 压电效应</b><small>挤压 / 氧位移 / 电荷分离</small></div></div>
+
+      <section class="block">
+        <h2><i></i>加载</h2>
+        <div class="load-head"><span id="loadLabel">COMPRESSION / 压缩</span><b id="loadValue">0%</b></div>
+        <div class="mode-switch"><button class="mode-btn is-active" data-mode="compress" type="button">压缩</button><button class="mode-btn" data-mode="tension" type="button">拉伸</button></div>
+        <input id="load" class="range" type="range" min="0" max="100" value="0" step="1" />
+        <div class="range-meta"><span>0 未加载</span><span>100 挤压</span></div>
+        <div class="btn-row">
+          <button id="autoBtn" class="action primary" type="button">开始挤压演示</button>
+          <button id="resetBtn" class="action" type="button">重置</button>
+        </div>
+      </section>
+
+      <section class="block">
+        <h2><i></i>显示</h2>
+        <div class="checks">
+          <label><input id="showTrails" type="checkbox" checked><span class="box"></span>氧原子位移轨迹</label>
+          <label><input id="showOverlay" type="checkbox" checked><span class="box"></span>电荷密度叠加</label>
+          <label><input id="showGhost" type="checkbox" checked><span class="box"></span>初始对称结构</label>
+          <label><input id="showLabels" type="checkbox" checked><span class="box"></span>±Q 电荷标签</label>
+        </div>
+      </section>
+
+      <section class="block">
+        <h2><i></i>过程</h2>
+        <ol class="steps" id="steps">
+          <li><b>01</b><span>上下压头接触 SiO₄ 四面体</span></li>
+          <li><b>02</b><span>顶部 O 向下移动，底部 O 向外/下位移</span></li>
+          <li><b>03</b><span>Si—O 键长不再对称，正负电荷中心分离</span></li>
+          <li><b>04</b><span>上端富集负电荷，下端富集正电荷</span></li>
+        </ol>
+      </section>
+
+      <div class="foot"><span><i></i> MODEL READY</span><span>SiO₄ / PRESS</span></div>
+    </aside>
+
+    <main class="stage" id="stage">
+      <div class="stage-top">
+        <span>SILICA TETRAHEDRON · UNIAXIAL COMPRESSION</span>
+        <span id="phase">SYMMETRIC</span>
+      </div>
+      <div class="stage-title">SiO₂ 四面体 <small id="stageSub">挤压 → 氧位移 → 电荷分离</small></div>
+      <div class="charge-badge top" id="topBadge">−Q</div>
+      <div class="charge-badge bottom" id="bottomBadge">+Q</div>
+      <div class="stage-hint">拖拽旋转 · 滚轮缩放</div>
+      <div class="stage-bottom">
+        <span>顶部</span><b id="topCharge">Q = 0</b>
+        <span>底部</span><b id="bottomCharge">Q = 0</b>
+      </div>
+    </main>
+
+    <aside class="readout-panel">
+      <h2>实时读数</h2>
+      <div class="readout">
+        <div><span>压缩量</span><b id="cVal">0.0%</b></div>
+        <div><span>顶部净电荷</span><b id="qTop">0</b><i id="qTopUnit">−Q</i></div>
+        <div><span>底部净电荷</span><b id="qBottom">0</b><i id="qBottomUnit">+Q</i></div>
+        <div><span>顶部 Si—O</span><b id="rTop">1.35</b><i>rel.</i></div>
+        <div><span>底部 Si—O</span><b id="rBottom">1.35</b><i>rel.</i></div>
+        <div><span>上下键长差</span><b id="rDiff">0.00</b><i>rel.</i></div>
+      </div>
+      <div class="callout">
+        <span class="eyebrow">ASYMMETRY</span>
+        <p id="asymText">未加载时 SiO₄ 保持近似对称；挤压后 O 发生相对位移，结构失去反演对称性，顶部与底部出现等量异号净电荷。</p>
+      </div>
+      <div class="legend">
+        <div><i class="dot si"></i>Si</div>
+        <div><i class="dot o"></i>O</div>
+        <div><i class="line"></i>Si—O</div>
+        <div><i class="dot minus"></i>−Q</div>
+        <div><i class="dot plus"></i>+Q</div>
+      </div>
+    </aside>
+  </div>
+
+  <script type="importmap">
+    { "imports": { "three": "./vendor/three.module.js", "three/addons/": "./vendor/addons/" } }
+  </script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
+
+
+
