@@ -1,0 +1,105 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QUARTZ LAB · 石英晶体压电效应与方向性</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script type="importmap">
+    { "imports": { "three": "./vendor/three.module.js", "three/addons/": "./vendor/addons/" } }
+  </script>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="mark">Q</span>
+        <span class="copy"><b>QUARTZ LAB</b><small>α-SiO₂ · 点群 32 · 压电效应与方向性</small></span>
+      </div>
+      <div class="headline">
+        <span>MODEL QZ-32</span>
+        <b>石英晶体：三根晶轴，三种受力方向</b>
+      </div>
+      <div class="headline-right" id="statusChip">待机</div>
+    </header>
+
+    <main class="layout">
+      <aside class="panel left">
+        <section class="block">
+          <h3>观察对象</h3>
+          <div class="mode-grid">
+            <button class="btn is-active" data-mode="crystal">晶体外形</button>
+            <button class="btn" data-mode="cut">切割取片</button>
+            <button class="btn" data-mode="wafer">晶片受力</button>
+            <button class="btn" data-mode="compare">方向对比</button>
+          </div>
+        </section>
+
+        <section class="block" id="cutBlock">
+          <h3>切型（切割面法向）</h3>
+          <div class="mode-grid">
+            <button class="btn is-active" data-cut="X">X 切</button>
+            <button class="btn" data-cut="Y">Y 切</button>
+            <button class="btn" data-cut="Z">Z 切</button>
+            <button class="btn" data-cut="AT">AT 切</button>
+          </div>
+          <p class="hint" id="cutHint">垂直于 X 轴切片：厚度 b 沿 X，两个大面就是电极面。</p>
+        </section>
+
+        <section class="block" id="dirBlock">
+          <h3>施力方向</h3>
+          <div class="mode-grid">
+            <button class="btn is-active" data-dir="X">沿 X 电轴</button>
+            <button class="btn" data-dir="Y">沿 Y 机械轴</button>
+            <button class="btn" data-dir="Z">沿 Z 光轴</button>
+          </div>
+        </section>
+
+        <section class="block">
+          <h3>力的大小与正负</h3>
+          <input id="forceSlider" class="slider" type="range" min="-100" max="100" value="50" step="1" />
+          <div class="slider-meta"><span>−100　拉</span><b id="forceLabel">+50%</b><span>压　+100</span></div>
+        </section>
+      </aside>
+
+      <section class="stage" id="stage"></section>
+
+      <aside class="panel right">
+        <section class="block">
+          <h3>读数</h3>
+          <div class="readout">
+            <div><span>F 作用力</span><b id="vF">—</b></div>
+            <div><span>σ 应力</span><b id="vS">—</b></div>
+            <div><span>q 电荷密度</span><b id="vQ">—</b></div>
+            <div><span>Q 电荷量</span><b id="vQtot">—</b></div>
+            <div><span>U 开路电压</span><b id="vU">—</b></div>
+            <div><span>C 电容</span><b id="vC">—</b></div>
+          </div>
+        </section>
+
+        <section class="block">
+          <h3>方向性判据</h3>
+          <div class="formula" id="formulaBox">q = d₁₁ · σ</div>
+          <p class="hint" id="dirHint">沿 X 施力：电荷出现在垂直于 X 的两个面上，q = d₁₁σ。</p>
+        </section>
+
+        <section class="block">
+          <h3>压电矩阵（点群 32）</h3>
+          <pre class="matrix">        σ1    σ2    σ3    σ4    σ5    σ6
+D1     d11  −d11    0    d14    0     0
+D2      0     0     0     0   −d14  −2d11
+D3      0     0     0     0     0     0</pre>
+          <p class="hint">第三行为零：沿 Z 施力不产生电荷 —— 这就是 Z 轴叫“中性轴”的原因。</p>
+        </section>
+      </aside>
+    </main>
+
+    <footer class="statusbar">
+      <span id="statusText">拖动旋转 · 滚轮缩放</span>
+      <span class="legend"><i class="dot x"></i>X 电轴 <i class="dot y"></i>Y 机械轴 <i class="dot z"></i>Z 光轴</span>
+    </footer>
+  </div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
+
