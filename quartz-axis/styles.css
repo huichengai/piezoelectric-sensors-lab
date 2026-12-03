@@ -1,0 +1,222 @@
+﻿:root {
+  --bg: #061420;
+  --bg2: #081a28;
+  --panel: rgba(10, 30, 44, 0.72);
+  --line: rgba(88, 170, 200, 0.22);
+  --txt: #dff1f8;
+  --dim: #7fa3b5;
+  --cyan: #53d7d2;
+  --orange: #f0a36b;
+  --green: #4bd778;
+  --blue: #5aa8ff;
+  --red: #ff6b6b;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  background: radial-gradient(1200px 700px at 50% -10%, #0e2b3f 0%, var(--bg) 60%);
+  color: var(--txt);
+  font-family: "Microsoft YaHei", "Segoe UI", system-ui, sans-serif;
+  overflow: hidden;
+}
+
+.app {
+  height: 100%;
+  display: grid;
+  grid-template-rows: 62px 1fr 30px;
+}
+
+/* ---------- top bar ---------- */
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  padding: 0 22px;
+  border-bottom: 1px solid var(--line);
+  background: linear-gradient(180deg, rgba(12, 36, 52, 0.9), rgba(6, 20, 32, 0.6));
+}
+
+.brand { display: flex; align-items: center; gap: 10px; }
+.mark {
+  width: 32px; height: 32px; display: grid; place-items: center;
+  border: 1px solid var(--cyan); border-radius: 8px;
+  color: var(--cyan); font-weight: 700; font-size: 15px;
+  box-shadow: 0 0 18px rgba(83, 215, 210, 0.25) inset;
+}
+.copy { display: flex; flex-direction: column; line-height: 1.15; }
+.copy b { font-size: 13px; letter-spacing: 1.6px; }
+.copy small { font-size: 10.5px; color: var(--dim); letter-spacing: 0.4px; }
+
+.headline { display: flex; flex-direction: column; line-height: 1.3; }
+.headline span { font-size: 10px; color: var(--dim); letter-spacing: 2px; }
+.headline b { font-size: 13px; color: #eaf7ff; font-weight: 600; }
+
+.headline-right {
+  margin-left: auto;
+  font-size: 11px;
+  letter-spacing: 1.4px;
+  padding: 6px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--cyan);
+  background: rgba(83, 215, 210, 0.06);
+}
+
+/* ---------- layout ---------- */
+.layout {
+  display: grid;
+  grid-template-columns: 258px 1fr 316px;
+  min-height: 0;
+}
+
+.panel {
+  padding: 16px 16px 24px;
+  overflow-y: auto;
+  background: linear-gradient(180deg, rgba(8, 26, 40, 0.68), rgba(6, 18, 28, 0.35));
+}
+.panel.left { border-right: 1px solid var(--line); }
+.panel.right { border-left: 1px solid var(--line); }
+
+.block { margin-bottom: 20px; }
+.block h3 {
+  margin: 0 0 9px;
+  font-size: 11px;
+  letter-spacing: 1.6px;
+  color: var(--cyan);
+  font-weight: 600;
+}
+.block.is-muted { opacity: 0.32; pointer-events: none; }
+
+.mode-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+
+.btn {
+  appearance: none;
+  border: 1px solid var(--line);
+  background: rgba(12, 40, 58, 0.55);
+  color: var(--txt);
+  font-size: 12px;
+  padding: 8px 6px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.15s ease;
+}
+.btn:hover { border-color: rgba(83, 215, 210, 0.55); }
+.btn.is-active {
+  border-color: var(--cyan);
+  color: #06212b;
+  background: linear-gradient(180deg, #7ef0ea, #46c9c4);
+  font-weight: 600;
+  box-shadow: 0 0 16px rgba(83, 215, 210, 0.32);
+}
+
+.hint {
+  margin: 9px 0 0;
+  font-size: 11.5px;
+  line-height: 1.65;
+  color: var(--dim);
+}
+
+.slider { width: 100%; accent-color: #53d7d2; }
+.slider-meta {
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: 10.5px; color: var(--dim); margin-top: 6px;
+}
+.slider-meta b { color: var(--orange); font-size: 12px; }
+
+/* ---------- stage ---------- */
+.stage { position: relative; min-height: 0; }
+.stage canvas { display: block; }
+
+/* ---------- readouts ---------- */
+.readout { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.readout div {
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 8px 10px;
+  background: rgba(9, 32, 47, 0.6);
+}
+.readout span { display: block; font-size: 10.5px; color: var(--dim); letter-spacing: 0.4px; }
+.readout b { display: block; margin-top: 4px; font-size: 17px; color: #eaf7ff; font-weight: 600; }
+
+.formula {
+  border: 1px solid rgba(240, 163, 107, 0.45);
+  border-radius: 9px;
+  padding: 12px 14px;
+  font-size: 20px;
+  color: var(--orange);
+  text-align: center;
+  background: rgba(240, 163, 107, 0.07);
+  font-family: "Cambria Math", "Times New Roman", serif;
+}
+
+.matrix {
+  margin: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: rgba(6, 24, 36, 0.75);
+  color: #bfe6f2;
+  font-size: 11px;
+  line-height: 1.7;
+  font-family: "Consolas", monospace;
+  overflow-x: auto;
+}
+
+/* ---------- status bar ---------- */
+.statusbar {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 22px;
+  border-top: 1px solid var(--line);
+  font-size: 11px;
+  color: var(--dim);
+  background: rgba(6, 20, 30, 0.8);
+}
+.legend { display: flex; align-items: center; gap: 6px; }
+.dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; margin-right: 2px; }
+.dot.x { background: var(--orange); }
+.dot.y { background: var(--green); }
+.dot.z { background: var(--blue); }
+
+/* ---- shared CAP-LEVEL X1 ambient background ---- */
+html, body {
+  background:
+    radial-gradient(ellipse 52% 50% at 51% 43%, rgba(15, 74, 85, 0.22), transparent 69%),
+    radial-gradient(ellipse 40% 36% at 79% 80%, rgba(56, 214, 255, 0.16), transparent 72%),
+    radial-gradient(ellipse 62% 68% at 51% 48%, transparent 40%, rgba(1, 4, 6, 0.58) 100%),
+    linear-gradient(rgba(108, 225, 239, 0.043) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(108, 225, 239, 0.043) 1px, transparent 1px),
+    #020507 !important;
+  background-size: auto, auto, auto, 84px 84px, 84px 84px, auto !important;
+  background-attachment: fixed !important;
+}
+.app, .app-shell, .stage, .stage-wrap, #viewport {
+  background: transparent !important;
+}
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  pointer-events: none;
+  opacity: 0.28;
+  background: repeating-linear-gradient(to bottom,
+    transparent 0, transparent 3px,
+    rgba(139, 241, 250, 0.055) 4px, transparent 5px);
+  mix-blend-mode: screen;
+}
+/* CAP ambient glow overlay (works even over opaque WebGL canvas) */
+body::after {
+  background:
+    radial-gradient(ellipse 52% 50% at 51% 43%, rgba(15, 74, 85, 0.72), transparent 69%),
+    radial-gradient(ellipse 40% 36% at 79% 80%, rgba(56, 214, 255, 0.30), transparent 72%),
+    linear-gradient(rgba(108, 225, 239, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(108, 225, 239, 0.035) 1px, transparent 1px),
+    repeating-linear-gradient(to bottom, transparent 0, transparent 3px, rgba(139, 241, 250, 0.055) 4px, transparent 5px) !important;
+  background-size: auto, auto, 84px 84px, 84px 84px, auto !important;
+  opacity: 0.62 !important;
+  mix-blend-mode: screen !important;
+}
