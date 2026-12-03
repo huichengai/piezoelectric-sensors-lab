@@ -1,0 +1,134 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#05070d" />
+  <title>SiO₂ 晶体结构模拟 // 单四面体 / 双四面体 / 三维网络</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2305070d'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%233c6fd8'/%3E%3Ccircle cx='16' cy='5' r='3' fill='%23c94747'/%3E%3Ccircle cx='7' cy='23' r='3' fill='%23c94747'/%3E%3Ccircle cx='25' cy='23' r='3' fill='%23c94747'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="mark">Si</span>
+        <span><b>二氧化硅晶体结构模拟</b><small>SiO₂ · 3D 交互式学习</small></span>
+      </div>
+
+      <section class="block">
+        <h2><i></i>结构模型</h2>
+        <div class="model-list">
+          <button class="model-btn is-active" data-model="single" type="button">
+            <span class="model-icon diamond"></span>
+            <span><b>单硅氧四面体</b><small>SiO₄⁴⁻ · 一个 Si 与四个 O</small></span>
+          </button>
+          <button class="model-btn" data-model="double" type="button">
+            <span class="model-icon link"></span>
+            <span><b>双四面体</b><small>Si₂O₇⁶⁻ · 共用一个桥氧</small></span>
+          </button>
+          <button class="model-btn" data-model="helix" type="button">
+            <span class="model-icon helix"></span>
+            <span><b>3₁ 螺旋 / 投影</b><small>1 四面体 → 3 共顶 → 3₁ 螺旋</small></span>
+          </button>
+          <button class="model-btn" data-model="network" type="button">
+            <span class="model-icon net"></span>
+            <span><b>三维网状结构</b><small>每个 O 都被两个 Si 共用</small></span>
+          </button>
+        </div>
+      </section>
+
+      <section class="block">
+        <h2><i></i>显示控制</h2>
+        <div class="controls">
+          <label class="switch-row"><span><i class="dot dot--si"></i>硅原子 (Si)</span><input id="showSi" type="checkbox" checked><span class="switch"></span></label>
+          <label class="switch-row"><span><i class="dot dot--o"></i>氧原子 (O)</span><input id="showO" type="checkbox" checked><span class="switch"></span></label>
+          <label class="switch-row" id="bridgeRow"><span><i class="dot dot--bridge"></i>高亮桥氧</span><input id="showBridge" type="checkbox" checked><span class="switch"></span></label>
+          <label class="switch-row"><span><i class="bond-swatch"></i>Si-O 共价键</span><input id="showBonds" type="checkbox" checked><span class="switch"></span></label>
+          <label class="switch-row"><span><i class="dot dot--tetra"></i>四面体轮廓</span><input id="showTetra" type="checkbox" checked><span class="switch"></span></label>
+          <label class="switch-row" id="largeRow"><span><i class="dot dot--large"></i>大四面体 (Si-Si)</span><input id="showLarge" type="checkbox"><span class="switch"></span></label>
+          <label class="switch-row"><span><i class="dot dot--pink"></i>自动旋转</span><input id="autoRotate" type="checkbox" checked><span class="switch"></span></label>
+        </div>
+      </section>
+
+      <section class="block helix-block" id="helixBlock">
+        <h2><i></i>螺旋链演示</h2>
+        <div class="load-head"><span id="helixStage">1 · 单四面体</span><b id="helixValue">0%</b></div>
+        <input id="helixSlider" class="range" type="range" min="0" max="100" value="0" step="1" />
+        <div class="btn-row"><button id="helixPlay" class="action primary" type="button">播放</button><button id="topAlignBtn" class="action" type="button">俯视对齐</button><button id="helixReset" class="action" type="button">重置</button></div>
+        <button id="flattenBtn" class="action wide" type="button">俯视压扁 · 3D → 9 点 → 6 点</button>
+        <div class="stage-strip"><span>3D</span><i>→</i><span>(a) 9 点</span><i>→</i><span>(b) 6 点</span></div>
+        <label class="switch-row"><span><i class="dot dot--pink"></i>沿 c 正交投影</span><input id="showProjection" type="checkbox" checked><span class="switch"></span></label>
+        <p class="helix-note">橙圈 = 桥氧高亮；虚线 = 相邻螺旋片段间的共用氧。右侧只取 3 Si + 6 O 的局部基元，其余 O 不参与该投影。</p>
+      </section>
+      <div class="sidebar-foot"><span><i></i> STRUCTURE READY</span><span>SiO₂ / 3D</span></div>
+    </aside>
+
+    <main class="stage" id="stage">
+      <div class="stage-grid"></div>
+      <div class="top-note">SiO₂ CRYSTAL STRUCTURE · 3D INTERACTIVE</div>
+      <div class="model-title" id="modelTitle">单硅氧四面体 <small>SiO₄⁴⁻</small></div>
+      <div class="label-layer" id="labelLayer"></div>
+      <div class="projection-side" id="projectionSide">
+        <div class="projection-side-head"><span>ALONG c · ORTHOGRAPHIC</span><span>xoy</span></div>
+        <div class="projection-note" id="projectionNote">教材局部选取<br><b>3 Si + 6 O</b><small>不是全部 O</small></div>
+        <div class="projection-side-caption">局部选取，非全部 O · 拖动左侧联动 · x → / y ↑</div>
+      </div>
+      <canvas class="link-canvas" id="linkCanvas"></canvas>
+      <div class="projection-panel" id="projectionPanel">
+        <div class="projection-head"><span>xoy 投影</span><span>REGULAR HEXAGON</span></div>
+        <canvas id="projectionCanvas"></canvas>
+        <div class="projection-foot">硅氧离子排列 · 等效六边形</div>
+      </div>
+      <div class="stage-hint">拖拽旋转 · 滚轮缩放</div>
+      <div class="stage-actions">
+        <button id="resetBtn" type="button">复位视角</button>
+        <button id="snapshotBtn" type="button">快照</button>
+      </div>
+    </main>
+
+    <aside class="info">
+      <div class="legend">
+        <h2>图例</h2>
+        <div><i class="dot dot--si"></i><span>硅原子 (Si)</span></div>
+        <div><i class="dot dot--o"></i><span>氧原子 (O)</span></div>
+        <div><i class="dot dot--bridge"></i><span>桥氧（红球 + 高亮圈）</span></div>
+        <div><i class="bond-swatch"></i><span>Si-O 共价键</span></div>
+      </div>
+      <div class="info-card">
+        <span class="eyebrow">CURRENT MODEL</span>
+        <h3 id="infoName">单硅氧四面体</h3>
+        <p id="infoText">一个 Si⁴⁺ 位于四面体中心，四个 O²⁻ 位于四个顶点。Si—O 键长约 1.61 Å，O—Si—O 键角约 109.47°。</p>
+        <div class="facts">
+          <div><span>化学式</span><b id="infoFormula">SiO₄⁴⁻</b></div>
+          <div><span>配位</span><b id="infoCoord">Si: 4 / O: 1</b></div>
+          <div><span>桥氧</span><b id="infoBridge">0</b></div>
+          <div><span>结构维数</span><b id="infoDim">0D</b></div>
+        </div>
+      </div>
+      <div class="note">
+        拖动可查看四面体的三维取向；使用左侧开关隐藏/显示原子、桥氧、共价键和四面体轮廓。
+      </div>
+    </aside>
+  </div>
+
+  <script type="importmap">
+    { "imports": { "three": "./vendor/three.module.js", "three/addons/": "./vendor/addons/" } }
+  </script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
