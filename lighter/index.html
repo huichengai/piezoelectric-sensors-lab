@@ -1,0 +1,100 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IGNIS LAB · 压电打火机拆解与放电可视化</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23040608'/%3E%3Cpath d='M16 3c4 6 7 8 7 13a7 7 0 1 1-14 0c0-3 2-5 4-8 0 4 1 5 3 6-1-4 0-8 0-11z' fill='%2382ffc2'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="mark">I</span>
+        <span><b>IGNIS LAB</b><small>PIEZO LIGHTER · EXPLODED SYSTEMS</small></span>
+      </div>
+      <div class="headline">
+        <span>SENSOR / LTR-880</span>
+        <b>PIEZO LIGHTER</b>
+        <i>LIVE PROCESS</i>
+      </div>
+      <div class="top-right">
+        <div><span>VOLTAGE</span><b id="topVoltage">0.0 kV</b></div>
+        <div><span>STATE</span><b id="topState">STANDBY</b></div>
+        <div class="status"><i></i> SYSTEM OK</div>
+      </div>
+    </header>
+
+    <aside class="panel left">
+      <div class="panel-head"><span>COMPONENT INDEX</span><span>10 MODULES</span></div>
+      <div class="model-id"><span>MODEL LTR-880 / PIEZO</span><h1>PIEZO <em>LIGHTER</em></h1><p>压电点火打火机 · 拆解可视化</p></div>
+      <div class="specs">
+        <div><span>VOLTAGE</span><b>13.8</b><i>kV</i></div>
+        <div><span>GAP</span><b>3.2</b><i>mm</i></div>
+        <div><span>PARTS</span><b>10</b><i>pcs</i></div>
+      </div>
+      <div class="filter-row"><button class="filter is-active" data-filter="all">全部</button><button class="filter" data-filter="str">结构</button><button class="filter" data-filter="pie">压电</button><button class="filter" data-filter="ele">电气</button><button class="filter" data-filter="flame">燃烧</button></div>
+      <div class="part-list" id="partList">
+        <button class="part-row" data-id="tank"><span class="idx">01</span><span><b>高透燃料箱</b><small>FUEL TANK</small></span><i>STR</i></button>
+        <button class="part-row" data-id="liquid"><span class="idx">02</span><span><b>丁烷液体</b><small>BUTANE</small></span><i>FLD</i></button>
+        <button class="part-row" data-id="guard"><span class="idx">03</span><span><b>金色防风罩</b><small>WIND GUARD</small></span><i>STR</i></button>
+        <button class="part-row" data-id="nozzle"><span class="idx">04</span><span><b>出气喷嘴</b><small>GAS NOZZLE</small></span><i>FLD</i></button>
+        <button class="part-row" data-id="igniter"><span class="idx">05</span><span><b>黑色压电点火器</b><small>PIEZO IGNITER</small></span><i>PIE</i></button>
+        <button class="part-row" data-id="spring"><span class="idx">06</span><span><b>击锤弹簧</b><small>HAMMER SPRING</small></span><i>MEC</i></button>
+        <button class="part-row" data-id="hammer"><span class="idx">07</span><span><b>金属击锤</b><small>STRIKER HAMMER</small></span><i>MEC</i></button>
+        <button class="part-row" data-id="piezo"><span class="idx">08</span><span><b>压电陶瓷堆</b><small>PIEZO STACK</small></span><i>PIE</i></button>
+        <button class="part-row" data-id="wires"><span class="idx">09</span><span><b>高压引线</b><small>HV WIRE</small></span><i>ELE</i></button>
+        <button class="part-row" data-id="flame"><span class="idx">10</span><span><b>火焰 / 放电间隙</b><small>FLAME / SPARK GAP</small></span><i>FLM</i></button>
+      </div>
+      <div class="panel-foot"><span><i></i> PROCESS SEALED</span><span>CAL. 2026.03</span></div>
+    </aside>
+
+    <main class="stage" id="stage">
+      <div class="stage-grid"></div>
+      <div class="stage-head"><span>LTR-880 / PIEZO IGNITION</span><span id="stageState">ASSEMBLED</span></div>
+      <div class="stage-title">压电打火机 <small>拆解 · 打火 · 放电</small></div>
+      <div class="label-layer" id="labelLayer"></div>
+      <div class="stage-hint">拖拽旋转 · 滚轮缩放 · 点击零件查看信息</div>
+      <div class="stage-actions"><button id="resetBtn" type="button">复位视角</button><button id="snapshotBtn" type="button">快照</button></div>
+    </main>
+
+    <aside class="panel right">
+      <div class="panel-head"><span>PROCESS ANALYSIS</span><span id="selectedCode">ST-01</span></div>
+      <div class="selected-head"><span>SELECTED MODULE</span><h2 id="partName">高透燃料箱</h2><p id="partEn">FUEL TANK</p></div>
+      <div class="readout">
+        <div><span>VOLTAGE 电压</span><b id="voltage">0.0</b><i>kV</i></div>
+        <div><span>COMPRESSION 压缩</span><b id="compression">0</b><i>%</i></div>
+        <div><span>SPARK GAP 间隙</span><b>3.2</b><i>mm</i></div>
+        <div><span>STATE 状态</span><b id="stateText">IDLE</b><i>—</i></div>
+      </div>
+      <div class="info-card">
+        <span class="eyebrow">FUNCTION BRIEF</span>
+        <p id="partDesc">高透明燃料箱容纳液态丁烷，透过箱壁可以直接看到内部液位和压电点火组件。</p>
+        <div class="kv"><span>MATERIAL</span><b id="partMaterial">透明 AS / 丁烷</b></div>
+        <div class="kv"><span>FUNCTION</span><b id="partFunction">储能 / 观察窗</b></div>
+      </div>
+      <div class="wave-card"><span>VOLTAGE PULSE</span><canvas id="waveCanvas"></canvas></div>
+      <div class="legend"><span><i class="dot gold"></i>金属</span><span><i class="dot black"></i>点火器</span><span><i class="dot ceramic"></i>压电陶瓷</span><span><i class="dot green"></i>燃料箱</span><span><i class="dot green"></i>高压引线</span></div>
+    </aside>
+
+    <footer class="bottom">
+      <div class="op-head"><span>ASSEMBLY CONTROL</span><b id="opState">ASSEMBLED / 0%</b></div>
+      <div class="ops">
+        <button id="rotateBtn" class="op" type="button"><i>⟳</i><b>旋转</b><span>AUTO ORBIT</span></button>
+        <button id="explodeBtn" class="op" type="button"><i>⤢</i><b>拆解</b><span>EXPLODE</span></button>
+        <button id="igniteBtn" class="op primary" type="button"><i>✦</i><b>点火</b><span>IGNITE</span></button>
+        <button id="dischargeBtn" class="op" type="button"><i>ϟ</i><b>放电</b><span>PIEZO DISCHARGE</span></button>
+        <button id="resetAllBtn" class="op" type="button"><i>↺</i><b>复位</b><span>RESET</span></button>
+      </div>
+      <div class="progress-wrap"><span>EXPLOSION SEQUENCE</span><div class="progress"><i id="explodeBar"></i></div><b id="explodeValue">0%</b></div>
+    </footer>
+  </div>
+
+  <script type="importmap">
+    { "imports": { "three": "./vendor/three.module.js", "three/addons/": "./vendor/addons/" } }
+  </script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
+
